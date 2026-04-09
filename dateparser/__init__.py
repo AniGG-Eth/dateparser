@@ -59,24 +59,4 @@ def parse(
         ``ValueError``: Unknown Language, ``TypeError``: Languages argument must be a list,
         ``SettingValidationError``: A provided setting is not valid.
     """
-    parser = _default_parser
-
-    if (
-        languages
-        or locales
-        or region
-        or detect_languages_function
-        or not settings._default
-    ):
-        parser = DateDataParser(
-            languages=languages,
-            locales=locales,
-            region=region,
-            settings=settings,
-            detect_languages_function=detect_languages_function,
-        )
-
-    data = parser.get_date_data(date_string, date_formats)
-
-    if data:
-        return data["date_obj"]
+    pass

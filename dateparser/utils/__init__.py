@@ -55,18 +55,7 @@ def _get_missing_parts(fmt):
     Return a list containing missing parts (day, month, year)
     from a date format checking its directives
     """
-    directive_mapping = {
-        "day": ["%d", "%-d", "%j", "%-j"],
-        "month": ["%b", "%B", "%m", "%-m"],
-        "year": ["%y", "%-y", "%Y"],
-    }
-
-    missing = [
-        field
-        for field in ("day", "month", "year")
-        if not any(directive in fmt for directive in directive_mapping[field])
-    ]
-    return missing
+    pass
 
 
 def get_timezone_from_tz_string(tz_string):
@@ -164,35 +153,17 @@ def _get_leap_year(year, future):
     Iterate through previous or next years until it gets a valid leap year
     This is performed to avoid missing or including centurial leap years
     """
-    step = 1 if future else -1
-    leap_year = year + step
-    while not calendar.isleap(leap_year):
-        leap_year += step
-    return leap_year
+    pass
 
 
 def set_correct_day_from_settings(date_obj, settings, current_day=None):
     """Set correct day attending the `PREFER_DAY_OF_MONTH` setting."""
-    options = {
-        "first": 1,
-        "last": get_last_day_of_month(date_obj.year, date_obj.month),
-        "current": current_day or datetime.now().day,
-    }
-
-    try:
-        return date_obj.replace(day=options[settings.PREFER_DAY_OF_MONTH])
-    except ValueError:
-        return date_obj.replace(day=options["last"])
+    pass
 
 
 def set_correct_month_from_settings(date_obj, settings, current_month=None):
     """Set correct month attending the `PREFER_MONTH_OF_YEAR` setting."""
-    options = {"first": 1, "last": 12, "current": current_month or datetime.now().month}
-
-    try:
-        return date_obj.replace(month=options[settings.PREFER_MONTH_OF_YEAR])
-    except ValueError:
-        return date_obj.replace(month=options["last"])
+    pass
 
 
 def registry(cls):

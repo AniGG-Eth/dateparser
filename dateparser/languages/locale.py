@@ -69,16 +69,7 @@ class Locale:
 
         :return: boolean value representing if the locale is applicable for the date string or not.
         """
-        if strip_timezone:
-            date_string, _ = pop_tz_offset_from_string(date_string, as_offset=False)
-
-        date_string = self._translate_numerals(date_string)
-        if settings.NORMALIZE:
-            date_string = normalize_unicode(date_string)
-        date_string = self._simplify(date_string, settings=settings)
-        dictionary = self._get_dictionary(settings)
-        date_tokens = dictionary.split(date_string)
-        return dictionary.are_tokens_valid(date_tokens)
+        pass
 
     def count_applicability(self, text, strip_timezone=False, settings=None):
         if strip_timezone:
@@ -131,32 +122,7 @@ class Locale:
 
         :return: translated date string.
         """
-        date_string = self._translate_numerals(date_string)
-        if settings.NORMALIZE:
-            date_string = normalize_unicode(date_string)
-        date_string = self._simplify(date_string, settings=settings)
-        dictionary = self._get_dictionary(settings)
-        date_string_tokens = dictionary.split(date_string, keep_formatting)
-
-        relative_translations = self._get_relative_translations(settings=settings)
-
-        for i, word in enumerate(date_string_tokens):
-            word = word.lower()
-            for pattern, replacement in relative_translations.items():
-                if pattern.match(word):
-                    date_string_tokens[i] = pattern.sub(replacement, word)
-                    break
-            else:
-                if word in dictionary:
-                    fallback = word if keep_formatting and not word.isalpha() else ""
-                    date_string_tokens[i] = dictionary[word] or fallback
-        if "in" in date_string_tokens:
-            date_string_tokens = self._clear_future_words(date_string_tokens)
-        return self._join(
-            list(filter(bool, date_string_tokens)),
-            separator="" if keep_formatting else " ",
-            settings=settings,
-        )
+        pass
 
     def _translate_numerals(self, date_string):
         date_string_tokens = NUMERAL_PATTERN.split(date_string)

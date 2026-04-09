@@ -180,37 +180,7 @@ def parse_with_formats(date_string, date_formats, settings):
     :returns: :class:`datetime.datetime`, dict or None
 
     """
-    period = "day"
-    for date_format in date_formats:
-        try:
-            date_obj = patched_strptime(date_string, date_format)
-        except ValueError:
-            continue
-        else:
-            missing_month = not any(m in date_format for m in ["%m", "%b", "%B"])
-            missing_day = "%d" not in date_format
-            if missing_month and missing_day:
-                period = "year"
-                date_obj = set_correct_month_from_settings(date_obj, settings)
-                date_obj = set_correct_day_from_settings(date_obj, settings)
-
-            elif missing_month:
-                period = "year"
-                date_obj = set_correct_month_from_settings(date_obj, settings)
-
-            elif missing_day:
-                period = "month"
-                date_obj = set_correct_day_from_settings(date_obj, settings)
-
-            if not ("%y" in date_format or "%Y" in date_format):
-                today = datetime.today()
-                date_obj = date_obj.replace(year=today.year)
-
-            date_obj = apply_timezone_from_settings(date_obj, settings)
-
-            return DateData(date_obj=date_obj, period=period)
-    else:
-        return DateData(date_obj=None, period=period)
+    pass
 
 
 class _DateLocaleParser:
@@ -528,26 +498,7 @@ class DateDataParser:
             period='day', locale='en')
 
         """
-        if not isinstance(date_string, str):
-            raise TypeError("Input type must be str")
-
-        res = parse_with_formats(date_string, date_formats or [], self._settings)
-        if res["date_obj"]:
-            return res
-
-        date_string = sanitize_date(date_string)
-
-        for locale in self._get_applicable_locales(date_string):
-            parsed_date = _DateLocaleParser.parse(
-                locale, date_string, date_formats, settings=self._settings
-            )
-            if parsed_date:
-                parsed_date["locale"] = locale.shortname
-                if self.try_previous_locales:
-                    self.previous_locales[locale] = None
-                return parsed_date
-        else:
-            return DateData(date_obj=None, period="day", locale=None)
+        pass
 
     def get_date_tuple(self, *args, **kwargs):
         date_data = self.get_date_data(*args, **kwargs)
@@ -563,17 +514,7 @@ class DateDataParser:
             pop_tz_offset_from_string if the first locale matches on unmodified
             date_string.
             """
-            yield date_string
-            if not pop_tz_cache:
-                stripped_date_string, _ = pop_tz_offset_from_string(
-                    date_string, as_offset=False
-                )
-                if stripped_date_string == date_string:
-                    stripped_date_string = None
-                pop_tz_cache[:] = [stripped_date_string]
-            (stripped_date_string,) = pop_tz_cache
-            if stripped_date_string is not None:
-                yield stripped_date_string
+            pass
 
         if self.try_previous_locales:
             for locale in self.previous_locales.keys():

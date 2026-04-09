@@ -295,27 +295,8 @@ class DateSearchWithDetection:
             {'Language': None, 'Dates': None}
         :raises: ValueError - Unknown Language
         """
-
-        check_settings(settings)
-
-        language_shortname = self.detect_language(
-            text=text,
-            languages=languages,
-            settings=settings,
-            detect_languages_function=detect_languages_function,
-        )
-        if not language_shortname:
-            return {"Language": None, "Dates": None}
-        return {
-            "Language": language_shortname,
-            "Dates": self.search.search_parse(
-                language_shortname, text, settings=settings
-            ),
-        }
+        pass
 
     def preprocess_text(self, text, languages):
         """Preprocess text to handle language-specific quirks."""
-        if languages and "ru" in languages:
-            # Replace "с" (from) before numbers with a placeholder
-            text = re.sub(r"\bс\s+(?=\d)", "[FROM] ", text)
-        return text
+        pass

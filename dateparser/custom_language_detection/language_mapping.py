@@ -10,9 +10,4 @@ def map_languages(language_codes):
     :return: Returns list[str] representing supported languages
     :rtype: list[str]
     """
-    return [
-        language_code
-        for language in language_codes
-        if language in language_map
-        for language_code in language_map[language]
-    ]
+    pass
